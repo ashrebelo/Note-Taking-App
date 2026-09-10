@@ -5,7 +5,7 @@ const authController = require('../controllers/authController');
 
 const router = express.Router();
 
-router.get('/google', authController.googleLogin);
+router.get('/login', authController.googleLogin);
 
 router.get('/google/callback', authController.googleCallback, authController.googleCallbackRedirect);
 
