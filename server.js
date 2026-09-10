@@ -54,6 +54,14 @@ async function startServer() {
       next();
     });
 
+    app.get('/', (req, res) => {
+      if (req.isAuthenticated && req.isAuthenticated()) {
+        return res.redirect('/notes');
+      }
+
+      return res.render('index');
+    });
+
     app.use('/auth', authRoutes);
 
     app.listen(port, () => {
