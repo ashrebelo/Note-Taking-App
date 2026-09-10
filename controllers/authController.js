@@ -6,9 +6,11 @@ const googleLogin = passport.authenticate('google', {
 
 const googleCallback = passport.authenticate('google', {
 	failureRedirect: '/',
-}, (req, res) => {
-	res.redirect('/');
 });
+
+const googleCallbackRedirect = (req, res) => {
+	res.redirect('/');
+};
 
 const logout = (req, res, next) => {
 	req.logout((error) => {
@@ -23,5 +25,6 @@ const logout = (req, res, next) => {
 module.exports = {
 	googleLogin,
 	googleCallback,
+	googleCallbackRedirect,
 	logout,
 };

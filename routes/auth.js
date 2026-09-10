@@ -7,7 +7,7 @@ const router = express.Router();
 
 router.get('/google', authController.googleLogin);
 
-router.get('/google/callback', authController.googleCallback);
+router.get('/google/callback', authController.googleCallback, authController.googleCallbackRedirect);
 
 router.get('/logout', ensureAuthenticated, authController.logout);
 
