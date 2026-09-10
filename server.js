@@ -9,6 +9,8 @@ const passport = require('passport');
 const path = require('path');
 const configurePassport = require('./config/passport');
 const authRoutes = require('./routes/auth');
+const errorHandler = require('./routes/error');
+const noteRoutes = require('./routes/note');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -18,6 +20,8 @@ const sessionSecret = process.env.SESSION_SECRET;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
 
 async function startServer() {
   if (!mongoUri) {
@@ -63,6 +67,8 @@ async function startServer() {
     });
 
     app.use('/auth', authRoutes);
+    app.use('/notes', noteRoutes);
+    app.use(errorHandler);
 
     app.listen(port, () => {
       console.log(`Server listening on port ${port}`);
