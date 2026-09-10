@@ -1,4 +1,3 @@
-//Code from Poke Dex App from class
 const mongoose = require('mongoose');
 
 const noteSchema = new mongoose.Schema(
